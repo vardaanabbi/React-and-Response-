@@ -1,4 +1,4 @@
-This file contains the details and notes about react implementation :
+ This file contains the details and notes about react implementation :
 
 React solved the problem of designing and building interactive and dynamic websites which could be build using js also but it is very complex and complicated . ad refreshes the whole page when ever a change is reflected and it is procedural based . but react works state based , you just need to know state of UI nad renders rusable components accodingly . it is for single page aplications matlab pa 1 hi oga usi pe mponents reder kr vayenge according to state of UI . so , it is not multipage website .   
 
@@ -29,35 +29,54 @@ Why state management and the problem , it solved : So , the problem with JS was 
 
 ... which is spread operator se hum purne array ki values spread kr te hain aur , new item add krke aur purni values se ek nayaa array banate hain sur set kr dete hain . Nothing much, we don't use push_back because itis said  that whatever you obtain from a state should remain immutable . so , we create a new array .  
 
-React internal working : a react element is created , it must contain some properties , type , content . the using  loop , it is assigned proper values and then at last appnded after root id vala div or whatever elemen you have chosen in your html while creating DOM through react . this is it , it renders the html . 
-what happens behind the scene is ; we render functions using reactDOM , function me we return html . JSX stands for java script + html ka blend . it uses bundler which converts this html into object format using render of react and then it ets apend into root . even we can do thsi this if we know the syntax that how it is accepting roperties etc and how is it converting into tree etc . 
-
-!! check internal working and depth of how react works in lecture 3 of react series by chai .
-
-react ki need and hooks ; actually when you update something , it gets updated eveywhere . here comes React where Reac takes the power to control of updating things using hooks . 
-
 each hook has to be studied like what it returns , what it does and all . 
 UseState is used to assign a value to a variable . it returns 2 things the value assigned and a function which changes the avlue of variable . 
 
 filter is used while deleting something in react because filter creates a new array in whihc it only pushes whihc thing follows the condition of filter function . 
 
-conept of virtual DOM and react fibre algo behind it . react fibre allows us to pause , update , prioritize an update in DOM . React uses reconciliation algo which is updating the difference between the trees or 2 trees here . render means ru the compoonent and check how UI looks . when there is a change in a component , react compares it's own DOM with originl one and pdates that difference in that DOM , we don't need to create DOM from starting . this solved a big problem which earlier was a head ache that is our web page consists of lot of things api calls , compponents , images . so , each time something changes , DOM has to render which is dleete old one and create a new one whenever state changed . React solved this by reconcilation algo whihcv compares the difference between two DOMS and then update that part only in the UI . 
-Hooks are special react functions which rovide extra features to the component like it provides some memory to the component . useState se it remmbers else it forgets . useEffect hook is used to perform some sside work after rendering UI . like chnge the browser title . so component is renderd first and then side work is done using this hook . hooks should be at the top level of component .problem is that react remembers the hooks in an order or sequence . so , if we keep hooks inside loop or if-else block then order might chabge when condition changes from true to false . so , hokks should not be inside if-else blockl or loop .  
+How React works : we serve our application using html file , we create a div element with id root and script tag me main.jsx connected joti hai . We render the main file inside that div with root id in html .
+In Main App is wrapped inside react strict mode which is used in dev mode only and in prod , it gets removed . Strict mode is only for catching normal errors we do while working in react . 
+
+Concept of Virtual DOM : browser form a DOM in browser . JS used to update the whole DOM each time a change was done even a button click . This made it slow . So , what React did launched is a new concept of Virtual DOM where when there is a change , react updates it in a virtual DOM . Virtual DOM already contains your current DOM ( real one or a copy of it ) . React maintains 2 copies of Virtual DOM , current and updated one . See it compares them and check if there is such a change which needs to be reflected in Ui . Then , it update only that particular html elements and not the whole DOM . This made the performance better . 
+
+Diff between React , React DOM and React Native . Most of the work is handled by React only . React DOM and React Native handles the render on browser or mobile respectively . 
+
+Diff between library and framework : 
+Library solves a single particular problem whereas frameworks offers a complete solution to all problems . 
+React is a library and angular , vue are frameworks . 
+
+Form tag ke andar agar button ke liye type = button nhi kra to by default it assumes button as submit button 
+
+Whenever state changes , that component re renders . It we want control to render the component on our own then we use useRef hook . 
+UseRef vale variable ki value variable.current se milti hai . 
+Also to create references we use it . Each react component by default has an attribute ref . Create ref using this hook and then pass it in ref attribute of your input or other component . 
+Use ref se we can save a lot of re paints in UI .  
 
 To plugin tailwind css into react projects . follow installation setup from tailwind documentation and then instead of class keyword we use className here and then to regular tailwind . this is beause it is not html as well as js . t is jsx in which class acts a resere keyword . so we use className for using tailwind classes .
 
 props is the name of object whihc contan arguments passed to a functon or a component in simple words through the main component . actually props are passed by the mai or app type of components wjhere we are combining all the components . jaise html ags ke andar arguments pass krte the like input k andar type = "text" bilkul vaise hi in components ke tag ke andar argument pass krte hian aur us dide component receives these arguments ion form of an object . us props se value use krte hain component ke andar like you passed foodItem = {some variable} or foodItem = "" etc etc . then in component function we use it like props.foodItem . this workslike a 1 way comm from parent to child .  
-another way to use this thing is by dereferencing the object while receivibg it like ; ( ke andar hi receive i like {foodItem}) nd then use it directly as foodItem matlab object accep hi khula hua accepT kra .
+another way to use this thing is by dereferencing the object while receivibg it like ; ( ke andar hi receive i like {foodItem}) nd then use it directly as foodItem matlab object accept hi khula hua accept kra .
 
-props is actually available and accessible to evry function in react . itis initially empty objhect but as soon you make variables , they get added in this object , i can be an array or object too . we can pass props as dereferenced also and used directly as variables insted of props.var-name . 
+props is actually available and accessible to evry function in react . itis initially empty objhect but as soon you make variables , they get added in this object , it can be an array or object too . we can pass props as dereferenced also and used directly as variables insted of props.var-name . 
+
+Context API : This was the solution to prop drilling . we make a store file where we store the props by creating a context . It inlcudes 2 things : createConext , Provider suplies props inside it's sub tree . Use context in the comopnent where we wanna use it by useContext Hook . wrap everythingnside provider of that context . 3 steps : create a context in some different file of store naming , then inside context fill the values , you can initialize it empty as well . then using it's provider wrap the components you wanna guive props to and return props.children in functionality of provider . then pass the props through a values keyword and then wrap the main app inside the provider to provide access to all .  
 
 !! interview question : when useState hook is used , usme set vala function agar simultneously 4 baar use kr liya to 4 baar incrmeent nhi hoga ek hi baar hoga in setCount(count + 2) . isme 2 se hi incrmeent hoga agar 4 baar bhi chla liya to . this is because react uses batching process internally to group state updates for better performance . it batces or groups state updates if same varible value is being updated . so , to implement it what you can do is use callbacksyntax for changing value through setCount(count => count + 2) . ab isko agar 4 baar likhog ek sequence me to 8 se value increment ho jayegi . 
 
-More on hooks : useCallback(fn , []) , this hook takes a function as allback and optimize it on dependencies . it means it keeps the fution in cache whenever there is a change in any of dependency passed . it optimizes the function by keeping it in memory or cache .
+useRef is another hook which helps us access an element using this hook . we have to tie it to an elwement using ref = {<that ref variable where we stored the reference >} . and then use that ref vraible to access it . actually this is very similar to useState hook . the only difference is that render does not  happen automtically when the state is hanged using this variable , So , if value of variable through useRef is changed then re rendering does not happens , it happens in the case of useState variable . So , this is particularly used when you want to change the state but does not want to render the screen due to the change . basically used for counts which are needed for some processing but not to be displayed . 
 
-UseEffect is another hook which runs the function whenever there is change in any of dependency passed . it takes  calack and an array of dependencies . 
+UseReducer hook : used for handling state management . it uses a pure function and use reduce hook is used . components only dispatch action t store or say reducer function using a dispatch method , action contains info about what changed and state . 
+reducer reads te ton received and perform actions acordingly . 
+UseReducer takes 2 things : reducer function wihc is a funtion whic takes action and return the state and lso it takes initial state . Use reducer returns new state and dispatch method . 
+Reducer function also gets state by default and uses oth state and action to return new state .Action consists of object consisting of type and payload . 
 
-useRef is another hook which helps us access an element using this hook . we have to tie it to an elwement using ref = {<that ref variable where we stored the reference >} . and then use that ref vraible to access it . 
+Useeffect : analogy is that side effct that happens when main action happens . This hook is used for same effect . If empty dependency list then effect atkes place on every render , if empty dependency list then effct take place o first render only . Otherwise effect happens whenever there is a change in dependency list . 
+We can run effect on unmounitin state too , like jab old state delete hui to effect aur jab state change hoke nayi state update hogi to bhi effect run kr kte hain . running effect on unmounting state  is also called cleanup effect .   
+
+UseMemo : based on concept of memoization . What problem it solves is lets say we have an expensive function in our component . every time state changes , UI renders and function runs again which makes UI slow . so , what this hook do is ; it saves result of function call and if next call is for same input then it directly returns saved response , but it saves only for last call and not every call . Therefore , it optimizes the UI redering . 
+
+UseCallback : just lik useMemo it works for use case whereyou have a child component inside parent component and child component gets e endered unneccessarily even when there is no chaneg in state of child componnet then solution is to wrap the child omponent inside react.memo and then it optimimzesit and it then only renders when theer is a chang in props of child component . 
+react meo fils when you senda function in hild component as prop . Why does this happem : because when a component or app re renders then a new functyion with same logic but different reference is created and this tells react mmo ki there is a chaneg in prop which is function then it also re renders . So , to handle this we have usecallback hook , it works like uememo for function references . we freeze the fuction reference by wrappig the function inside usecallback hook , so refeence does not changes for the function now . dependency array ki items me agar koi change hua then dubara reference create hoga function ka otherwise it remains freezed . also usecallback can be used to handle expensive functions 
 
 Custom Hooks : hooks are simply function , we can write hooks on our own too . we can even use built in hooks inside our custom hooks .  
 
@@ -65,14 +84,19 @@ to improve performance in loops in react , always use a key especially while usi
 
 useID hook is used for generating unique id's . 
 
+why dont we use anchor tags : becauase on using them , they reloads the whole page whihcis what we avoid . So , we use Link or Navlink tag
 Link and NavLink tag in react-router-dom . NavLink provides extra features . instead of href we use To for Link . we use classNames ina callback when we want to switch colour of urls on swicthing url's and we get isActive variable when we use clssNames in a callback and then we apply these text-colour changes in other links using this isActive . isActive se pta chl jayega ki vo url pe hai ya nhi hai to class apply kr denge else nhi . 
 
-we don't need app to render when we use React Router . 
+use navigate hok use krke we can navigate to any other path using a function without creating any llink and without refreshing the whole page 
+
+outnet tage is neccessay to add efore ending of parent in case you have children in react router . this is syntax . 
+
+we don't need page to render when we use React Router . 
 
 main me we create routing setup using Route tags which takes element and path . we can nesting inside it too . 
 2 ways of creating routes here is use a router and pas an array of objects , each object containing info as path , element in form of < element /> and children : nested routing . 
 other way is to use a router and inside it use a function create routes from elements and use , <Route /> tags inside it and yuo can do nesting dirctly inside it . takes path and element in same way . 
-for taking params from url or pathh ; contact/:<params-name> to access this param ., use my-params hook and use it jis url se params le rhe hain , jis element kme routing kri ha us url ki , usi ke ndar access kr skte hain  . art last main me render ke time we dont pass app here , we pass RouterProvider and it takes prop which is router . 
+for taking params from url or pathh ; contact/:<params-name> to access this param ., use useparams hook and use it jis url se params le rhe hain , jis element kme routing kri ha us url ki , usi ke ndar access kr skte hain  . art last main me render ke time we dont pass app here , we pass RouterProvider and it takes prop which is router . 
 
 Loader is used for optimization : you can directly fetch inside loader also . idea is when you go on some link to click it before it when you points curser on it , fetching starts through loader and stores the info in cache which makes it faster and more optimized . useLoaderData hook is used for this purpose . 
 you can write that loader functio in that component itself and then pass it along with path and element in Route tag . use hook also in that component file . 
@@ -100,3 +124,5 @@ exportt all the reducers seperately and then export export slice ke reducers whi
 components ke andar useDispatchaur useSelector use  kra . dispatch ka use krke us reducer ke andar value pass krte hain . selector ka use krke state ke throuhle skte hain . 
 last me providfer se wrap krna hai aur store pass krna hai as prop . 
 Also one more important thing : use Redux dev kit on right click just like inspect and see the magic ; visual represenntation of state movements along with the performance . 
+
+For integrating backend into Frontend we use axios by importing it . we call backend Api's through frontend through axios and dislay the information .
